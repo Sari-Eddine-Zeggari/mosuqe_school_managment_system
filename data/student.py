@@ -1,5 +1,5 @@
-from dataAccess.database import insertInTO,createTable,isTableExists,selectFrom
-from dataAccess.utilities.readJsonData import getDatabasePath
+from data.database import insertInTO,createTable,isTableExists,selectFrom
+from data.utilities.readJsonData import getDatabasePath
 
 def addNewStudent(data: dict)-> bool:
         databaseName:str= getDatabasePath()

@@ -1,4 +1,4 @@
-import dataAccess.student as st
+import data.student as st
 
 
 def main():
