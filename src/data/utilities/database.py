@@ -10,13 +10,24 @@ def __IsDataBaseExist(databaseName:str)-> bool:
 def _validationData(db: str,table: str)-> bool:
     return (db == '' or db == None) and (table == '' or table == None)
 
-def handleColums(data):
+def columsHandler(data):
     colums:str = ''
     for key in data:
         colums += key +','
     
     colums = colums.removesuffix(',')
         
+    return colums
+
+def updateColumsHandler(data):
+    
+    colums:str = None
+    
+    for datum in data:
+        colums += f'{datum}={data[datum]},'
+    
+    colums = colums.removesuffix(',')
+    
     return colums
 
 def queryInsertBulider(table: str,data: dict,colums: str)-> str:
@@ -49,14 +60,22 @@ def querySelectBulider(tableName: str,selectedNumber: int,clause: str,colums: st
     
     return query
 
-def insertInTO(databaseName: str,tablename:str,data: dict)-> bool:
+def queryUpdateBuilder(tableName:str,colums:str, filterType: str)-> str:
+    
+    return f'update {tableName} set {colums} where {filterType} '
+
+
+########################## Database Core Operation ############################# 
+
+### DML
+def insertInTO(databaseName: str,tableName:str,data: dict)-> bool:
     
     try:
         conn = sql.Connection(databaseName)
         curr = conn.cursor()
         
-        colums = handleColums(data)
-        query = queryInsertBulider(tablename,data,colums)
+        colums = columsHandler(data)
+        query = queryInsertBulider(tableName,data,colums)
         
         curr.execute(query)
         
@@ -70,6 +89,51 @@ def insertInTO(databaseName: str,tablename:str,data: dict)-> bool:
     
     return False
 
+def updateTo(databaseName:str,tableName: str,data: dict,whereCondition:str)-> bool:
+    
+    if _validationData(databaseName,tableName) : return False
+    
+    try:
+        conn = sql.Connection(databaseName)
+        curr = conn.cursor()
+        
+        colums:str = updateColumsHandler(data)
+        query = queryUpdateBuilder(tableName,colums,whereCondition)
+        
+        curr.execute(query)
+        
+        return curr.rowcount > 0
+
+    except sql.OperationalError:
+        print('Erorr ouccurred on internal system update db')
+    finally:
+        conn.commit()
+        conn.close
+    
+    return False
+
+def deleteTo(databaseName:str,tableName: str,whereCondition: str)-> bool:
+    
+    if _validationData(databaseName,tableName) : return False
+
+    try:
+        conn = sql.Connection(databaseName)
+        curr = conn.cursor()
+        
+        query:str = f'delete from {tableName} where {whereCondition}'
+
+        curr.execute(query)
+        
+        return curr.rowcount > 0
+    except sql.OperationalError:
+        print('An error ouccrred on internal system deleted db')
+    finally:
+        conn.commit()
+        conn.close()
+    
+    return False
+
+## DQL
 def selectFrom(databaseName: str,tableName: str,selectedElement: tuple,clause: str='',selectedNumber: int=0)-> tuple:
     """ 
     this function responsible for select items from a spscific table
@@ -89,7 +153,7 @@ def selectFrom(databaseName: str,tableName: str,selectedElement: tuple,clause: s
         
         curr= conn.cursor()
         
-        colums = handleColums(selectedElement) if len(selectedElement) > 0 else '*'
+        colums = columsHandler(selectedElement) if len(selectedElement) > 0 else '*'
         query = querySelectBulider(tableName,selectedNumber,clause,colums)
 
         curr.execute(query)
@@ -105,6 +169,7 @@ def selectFrom(databaseName: str,tableName: str,selectedElement: tuple,clause: s
     
     return ()
 
+## DDL
 def createTable(databaseName: str,tableName: str,colums: dict) -> bool:
     
     if _validationData(databaseName,tableName): return False
