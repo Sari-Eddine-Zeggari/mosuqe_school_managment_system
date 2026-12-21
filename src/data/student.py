@@ -5,9 +5,11 @@ import data.interfaces.repo as rep
 
 class ClsStudent(rep):
     
-    def create(self,data: dict)-> bool:
+    def create(self,data: dict):
         databaseName:str= getDatabasePath()
         if not isTableExists(databaseName,'Students'):
+            
+            #set the colums required for a table
             colums:dict = {
                 "id" : "integer primary key autoincrement",
                 "fullname":"text not null",
@@ -17,10 +19,13 @@ class ClsStudent(rep):
         
         return insertInTO(databaseName,'Students',data)
     
-    def read(self):
+    def readAll(self):
         databaseName:str= getDatabasePath()
         return selectFrom(databaseName,'Students',('id,fullname'))
-
+    
+    def find(self,id:int):
+        pass
+    
     def update(self,data: dict):
         pass
 

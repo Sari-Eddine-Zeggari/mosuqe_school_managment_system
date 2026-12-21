@@ -2,11 +2,11 @@ from abc import ABC,abstractmethod
 class repository(ABC):
     
     @abstractmethod
-    def create(self,data: dict)-> bool:
+    def create(self,data: dict):
         pass
     
     @abstractmethod
-    def readAll(self)->tuple:
+    def readAll(self)-> tuple:
         pass
     
     
@@ -15,9 +15,9 @@ class repository(ABC):
         pass
     
     @abstractmethod
-    def update(self,data: dict)-> bool:
+    def update(self,data: dict):
         pass
     
     @abstractmethod
-    def delete(self,id: int)-> bool:
+    def delete(self,id: int):
         pass
