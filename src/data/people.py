@@ -1,13 +1,18 @@
+import data.interfaces.repo as rep
+
+class ClsPeople(rep):
+    
+    def create(self,data: dict)-> bool:
+        pass
+    
+    def read(self):
+        pass
+
+    def update(self,data: dict):
+        pass
+
+    def delete(self, id:int):
+        pass
 
 
-def create():
-    pass
 
-def read():
-    pass
-
-def update():
-    pass
-
-def delete():
-    pass

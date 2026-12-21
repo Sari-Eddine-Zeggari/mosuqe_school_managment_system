@@ -1,7 +1,11 @@
 from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom
 from data.utilities.readJsonData import getDatabasePath
+import data.interfaces.repo as rep
 
-def create(data: dict)-> bool:
+
+class ClsStudent(rep):
+    
+    def create(self,data: dict)-> bool:
         databaseName:str= getDatabasePath()
         if not isTableExists(databaseName,'Students'):
             colums:dict = {
@@ -13,15 +17,15 @@ def create(data: dict)-> bool:
         
         return insertInTO(databaseName,'Students',data)
     
-def read():
-    databaseName:str= getDatabasePath()
-    return selectFrom(databaseName,'Students',('id,fullname'))
+    def read(self):
+        databaseName:str= getDatabasePath()
+        return selectFrom(databaseName,'Students',('id,fullname'))
 
-def update():
-    pass
+    def update(self,data: dict):
+        pass
 
-def delete():
-    pass
+    def delete(self, id:int):
+        pass
 
 
 
