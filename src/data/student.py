@@ -1,7 +1,7 @@
-from data.database import insertInTO,createTable,isTableExists,selectFrom
+from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom
 from data.utilities.readJsonData import getDatabasePath
 
-def addNewStudent(data: dict)-> bool:
+def create(data: dict)-> bool:
         databaseName:str= getDatabasePath()
         if not isTableExists(databaseName,'Students'):
             colums:dict = {
@@ -13,10 +13,15 @@ def addNewStudent(data: dict)-> bool:
         
         return insertInTO(databaseName,'Students',data)
     
-def getStudents():
+def read():
     databaseName:str= getDatabasePath()
     return selectFrom(databaseName,'Students',('id,fullname'))
 
+def update():
+    pass
+
+def delete():
+    pass
 
 
 
