@@ -5,7 +5,7 @@ import data.interfaces.repo as rep
 
 class ClsStudent(rep):
     
-    def create(self,data: dict):
+    def createAsync(self,data: dict):
         databaseName:str= getDatabasePath()
         if not isTableExists(databaseName,'Students'):
             
@@ -19,17 +19,17 @@ class ClsStudent(rep):
         
         return insertInTO(databaseName,'Students',data)
     
-    def readAll(self):
+    def readAllAsync(self):
         databaseName:str= getDatabasePath()
         return selectFrom(databaseName,'Students',('id,fullname'))
     
-    def find(self,id:int):
+    def findAsync(self,id:int):
         pass
     
-    def update(self,data: dict):
+    def updateAsync(self,data: dict):
         pass
 
-    def delete(self, id:int):
+    def deleteAsync(self, id:int):
         pass
 
 

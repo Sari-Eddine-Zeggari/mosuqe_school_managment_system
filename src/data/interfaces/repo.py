@@ -2,22 +2,22 @@ from abc import ABC,abstractmethod
 class repository(ABC):
     
     @abstractmethod
-    def create(self,data: dict):
+    def createAsync(self,data: dict):
         pass
     
     @abstractmethod
-    def readAll(self)-> tuple:
+    def readAllAsync(self)-> tuple:
         pass
     
     
     @abstractmethod
-    def find(self,id:int):
+    def findAsync(self,id:int):
         pass
     
     @abstractmethod
-    def update(self,data: dict):
+    def updateAsync(self,data: dict):
         pass
     
     @abstractmethod
-    def delete(self,id: int):
+    def deleteAsync(self,id: int):
         pass

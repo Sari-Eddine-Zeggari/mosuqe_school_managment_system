@@ -1,5 +1,6 @@
 import sqlite3 as sql
 from os import path
+from typing import Any
 
 def __IsDataBaseExist(databaseName:str)-> bool:
     
@@ -21,10 +22,14 @@ def columsHandler(data):
 
 def updateColumsHandler(data):
     
-    colums:str = None
-    
+    colums:str = ''
     for datum in data:
-        colums += f'{datum}={data[datum]},'
+        try:
+            int(data[datum])
+            colums += f"{datum}={data[datum]},"
+
+        except ValueError:
+            colums += f"{datum}='{data[datum]}',"
     
     colums = colums.removesuffix(',')
     
@@ -52,11 +57,10 @@ def queryInsertBulider(table: str,data: dict,colums: str)-> str:
 def querySelectBulider(tableName: str,selectedNumber: int,clause: str,colums: str)-> str:
     
     query = f'select '
-    if selectedNumber != 0 : query += f'top {selectedNumber} '
-    
     query += f'{colums} from {tableName} '
     
-    if clause != '' : query += f' where {clause}'
+    if clause != '': query += f'where {clause} '
+    if selectedNumber != 0 : query += f'limit {selectedNumber} '
     
     return query
 
@@ -100,6 +104,7 @@ def updateTo(databaseName:str,tableName: str,data: dict,whereCondition:str)-> bo
         colums:str = updateColumsHandler(data)
         query = queryUpdateBuilder(tableName,colums,whereCondition)
         
+        print(query)
         curr.execute(query)
         
         return curr.rowcount > 0
@@ -134,7 +139,7 @@ def deleteTo(databaseName:str,tableName: str,whereCondition: str)-> bool:
     return False
 
 ## DQL
-def selectFrom(databaseName: str,tableName: str,selectedElement: tuple,clause: str='',selectedNumber: int=0)-> tuple:
+def selectFrom(databaseName: str,tableName: str,selectedElement: tuple,clause: str= '',selectedNumber: int=0)-> tuple:
     """ 
     this function responsible for select items from a spscific table
 
@@ -155,15 +160,19 @@ def selectFrom(databaseName: str,tableName: str,selectedElement: tuple,clause: s
         
         colums = columsHandler(selectedElement) if len(selectedElement) > 0 else '*'
         query = querySelectBulider(tableName,selectedNumber,clause,colums)
-
+        
+        print(query)
         curr.execute(query)
         
         conn.commit()
         
-        return tuple(curr.fetchall())
+        if selectedNumber > 0:
+            return tuple(curr.fetchone())
+        else:
+            return tuple(curr.fetchall())
     
-    except OSError:
-        print("error ouccurres on system")
+    except sql.OperationalError:
+        print("error ouccurres on system selectFrom")
     finally:
         conn.close()
     
