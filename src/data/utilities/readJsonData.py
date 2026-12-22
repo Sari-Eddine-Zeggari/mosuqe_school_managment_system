@@ -4,7 +4,7 @@ def getDatabasePath()->str:
     
     try:
         
-        with open(r'B:\mosqueProject\appSetting.json','r') as jsonfile:
+        with open(r'B:\mosqueProject\src\appSetting.json','r') as jsonfile:
             data = loads(jsonfile.read())
             
             return data['databaseConnection']

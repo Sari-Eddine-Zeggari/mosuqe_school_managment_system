@@ -1,25 +1,26 @@
 
 from data.people import ClsPeople as p
 import data.interfaces.repo as rep
+import asyncio
 
 class Pesron(rep.repository):
     
-    def create(self,data: dict):
-        return p().create()
+    def createAsync(self,data: dict):
+        return  p().createAsync(data)
     
-    def readAll(self):
-        return p().readAll()
+    def readAllAsync(self):
+        return  p().readAllAsync()
     
-    def find(self,id:int):
+    def findAsync(self,id:int):
         if id <= 0 : return None
-        return p().find(id)
+        return p().findAsync(id)
 
-    def update(self,data:dict):
-        return p().update(data)
+    def updateAsync(self,id:int,data:dict):
+        return p().updateAsync(id,data)
     
-    def delete(self,id:int):
+    def deleteAsync(self,id:int):
         if id <= 0 : return False
-        return p().delete(id)
+        return  p().deleteAsync(id)
 
 
 
