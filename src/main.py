@@ -1,10 +1,12 @@
 from fastapi import FastAPI
 import uvicorn as uv
-import web.person as p
+from web import person as p,student as s
+
 
 app = FastAPI()
 
 app.include_router(p.router)
+app.include_router(s.router)
 
 
 

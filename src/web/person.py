@@ -4,7 +4,7 @@ from fastapi.encoders import jsonable_encoder
 from services.person import Pesron as p
 from model.person import Person
 
-router = APIRouter(prefix='/people')
+router = APIRouter(prefix='/v1/people')
 
 @router.get('/')
 def getPeopleAsync():    

@@ -15,7 +15,7 @@ class repository(ABC):
         pass
     
     @abstractmethod
-    def updateAsync(self,data: dict):
+    def updateAsync(self,id: int,data: dict):
         pass
     
     @abstractmethod

@@ -11,12 +11,13 @@ def __IsDataBaseExist(databaseName:str)-> bool:
 def _validationData(db: str,table: str)-> bool:
     return (db == '' or db == None) and (table == '' or table == None)
 
-def columsHandler(data):
+def columsHandler(data: dict):
     colums:str = ''
     for key in data:
         colums += key +','
     
     colums = colums.removesuffix(',')
+    print(colums)
         
     return colums
 
