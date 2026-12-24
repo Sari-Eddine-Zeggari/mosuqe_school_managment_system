@@ -2,6 +2,7 @@ import data.interfaces.repo as rep
 from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom,updateTo,deleteTo
 from data.utilities.readJsonData import getDatabasePath
 from model.contact import Contact as c
+
 class clsContact(rep.repository):
 
     
@@ -31,14 +32,16 @@ class clsContact(rep.repository):
         for row in selectedRows:    
                 listofContact.append(c(personId=row[1],email=row[2],phoneNumber=row[3],address=row[4]))
             
-        return listofContact
+        return tuple(listofContact)
 
     def findAsync(self,id:int):
         databaseName:str = getDatabasePath()
         selectedRow = selectFrom(databaseName,'contact',(),f'id ={id}',1)
                 
-        if selectedRow == None : return None
-
+        if selectedRow == None or selectedRow == () :
+            return None
+        
+        print(selectedRow)
         return c(personId=selectedRow[1],email=selectedRow[2],phoneNumber=selectedRow[3],address=selectedRow[4])
 
     def updateAsync(self,id: int,data:dict):

@@ -168,12 +168,14 @@ def selectFrom(databaseName: str,tableName: str,selectedElement: tuple,clause: s
         conn.commit()
         
         if selectedNumber > 0:
-            return tuple(curr.fetchone())
+            result =curr.fetchone()
+            return  None if result == None else result
         else:
             return tuple(curr.fetchall())
     
     except sql.OperationalError:
         print("error ouccurres on system selectFrom")
+        return None
     finally:
         conn.close()
     

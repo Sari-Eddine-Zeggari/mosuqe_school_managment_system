@@ -1,7 +1,7 @@
 import data.interfaces.repo as rep
 from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom,updateTo,deleteTo
 from data.utilities.readJsonData import getDatabasePath
-from model.techers import Techer as t
+from model.teacher import  Teacher as t
 
 class clsTecher(rep.repository):
 

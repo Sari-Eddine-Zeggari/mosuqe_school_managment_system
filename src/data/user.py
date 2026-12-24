@@ -1,7 +1,7 @@
 import data.interfaces.repo as rep
 from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom,updateTo,deleteTo
 from data.utilities.readJsonData import getDatabasePath
-from model.users import User as u
+from model.user import User as u
 
 class clsUser(rep.repository):
 

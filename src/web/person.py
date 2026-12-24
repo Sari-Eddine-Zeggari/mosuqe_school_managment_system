@@ -1,16 +1,21 @@
 
-from fastapi import APIRouter,Body,HTTPException as status_Code
+from fastapi import APIRouter,HTTPException,status
 from fastapi.encoders import jsonable_encoder 
 from services.person import Pesron as p
 from model.person import Person
 
 router = APIRouter(prefix='/v1/people')
 
-@router.get('/')
-def getPeopleAsync():    
-    return  p().readAllAsync()
+@router.get('/',status_code= status.HTTP_200_OK,tags=['People'])
+def getPeopleAsync():
+    result =  p().readAllAsync()
+    
+    if result is None : 
+        raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR,"Erro occurred on system")
+    
+    return result
 
-@router.post('/add')
+@router.post('/add',status_code= status.HTTP_201_CREATED,tags=['People'])
 def createNewPersonAsync(personInfo: Person):
     result = p().createAsync(dict(personInfo))
 
@@ -19,40 +24,39 @@ def createNewPersonAsync(personInfo: Person):
     
     return {'status_code': 500,'reason_verb':'fail','message':"delete person hasn't been done successfully"} 
 
-
-@router.get('/find',response_model= Person)
+@router.get('/find/{id}',tags=['People'],status_code= status.HTTP_200_OK,response_model= Person)
 def findPersonAsync(id:int):
     if id <= 0:
-            return status_Code(400,"bad request data invalid")
+            return HTTPException(status.HTTP_400_BAD_REQUEST,"bad request data invalid")
         
     result = p().findAsync(id)
     
     if result is None :
-        raise status_Code(404,"Data not found")
+        raise HTTPException(status.HTTP_404_NOT_FOUND,"Data not found")
     
     return result
 
-@router.put('/update',response_model= str)
+@router.put('/update/{id}',tags=['People'],status_code= status.HTTP_200_OK)
 def updatePersonAsync(id: int,data: Person):
     
     if id <= 0:
-        raise status_Code(400,"bad request data invalid")
+        raise HTTPException(400,"bad request data invalid")
     
     jsonData = jsonable_encoder(data)
     
     if p().updateAsync(id,jsonData):
-        return'update has been done'
+        return {'details':"update operation has been done"}
     
-    return "update hasn't been done"
+    raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR,"Error occurred interal system")
 
-@router.delete('/delete',response_model=dict)
+@router.delete('/delete/{id}',tags=['People'],status_code=status.HTTP_200_OK)
 def deletePersonAsync(id: int):
     if id <= 0:
-            raise status_Code(400,"bad request data invalid")
+            raise HTTPException(status.HTTP_400_BAD_REQUEST,"bad request data invalid")
     
     result = p().deleteAsync(id)
     
     if result:
-        return {'status_code': 200,'reason_verb':'OK','message':'delete person has been done successfully'} 
+        return {'details':'delete person has been done successfully'} 
         
-    return {'status_code': 500,'reason_verb':'fail','message':"delete person hasn't been done successfully"} 
+    raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR,"Error occurred intenral system")

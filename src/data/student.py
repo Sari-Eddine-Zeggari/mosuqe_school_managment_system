@@ -1,7 +1,7 @@
 from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom,updateTo,deleteTo
 from data.utilities.readJsonData import getDatabasePath
 import data.interfaces.repo as rep
-from model.students import Student as s
+from model.student import Student as s
 
 
 class ClsStudent(rep.repository):

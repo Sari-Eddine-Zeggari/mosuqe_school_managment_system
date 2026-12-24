@@ -1,7 +1,7 @@
 import data.interfaces.repo as rep
 from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom,updateTo,deleteTo
 from data.utilities.readJsonData import getDatabasePath
-from model.parents import Parent as p
+from model.parent import Parent as p
 
 class clsParent(rep.repository):
 

@@ -3,7 +3,7 @@ from data.techer import clsTecher as cls
 import data.interfaces.repo as rep
 
 
-class Techer(rep.repository):
+class Teacher(rep.repository):
     
     def createAsync(self,data: dict):
         return  cls().createAsync(data)

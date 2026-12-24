@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 
 class User(BaseModel):
-    personID:int
+    personId:int
     username:str
     password:str
     Role:str

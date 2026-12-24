@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 
-class Techer(BaseModel):
-    userID:int
+class Teacher(BaseModel):
+    userId:int
     educationLevel:str
     rank:str
     

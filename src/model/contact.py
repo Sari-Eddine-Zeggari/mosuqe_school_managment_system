@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 
 class Contact(BaseModel):
-    personID:int
+    personId:int
     email:str
     phoneNumber:str
     address:str    

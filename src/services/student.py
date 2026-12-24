@@ -1,6 +1,6 @@
 import data.interfaces.repo as rep
 from data.student import ClsStudent as cls
-from model.students import Student as s
+from model.student import Student as s
 
 class Studnet(rep.repository):
     
